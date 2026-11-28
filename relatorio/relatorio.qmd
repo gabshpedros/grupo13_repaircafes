@@ -6,7 +6,7 @@ author:
   - "Igor Marcon"
   - "Kevin Schelesting"
   - "Gabriele Henrique Pedro Sardá"
-  - "Gabriel"
+  - "Gabriel Monte Jorge"
   - "Vinícius Eduardo Batista"
 date: today
 date-format: "DD/MM/YYYY"
@@ -116,9 +116,9 @@ theme_set(
 
 # Introdução {#sec-introducao}
 
-Muitos objetos são descartados quando quebram, mesmo quando ainda poderiam ser consertados. Em parte isso acontece porque consertar pode sair caro, e alguns produtos são difíceis de abrir ou não têm peças de reposição. Os *Repair Cafés* surgiram nesse contexto: são encontros gratuitos, que começaram nos Países Baixos em 2009, em que as pessoas levam objetos quebrados e tentam consertá-los com a ajuda de voluntários (Charter & Keiller, 2014).
+Ao longo do século XXI, tornou-se cada vez mais comum o descarte descontrolado dos mais diversos itens, mesmo quando muitos deles poderiam ser recuperados com pequenos reparos feitos pelos próprios donos. Em grande parte, as pessoas esqueceram que podem consertar seus objetos, especialmente as gerações mais jovens, que cresceram em um mundo onde os produtos são programados para serem descartados. Esse comportamento representa um risco a um futuro sustentável, no qual materiais deveriam ser usados e reutilizados continuamente.
 
-Parte desses cafés registra seus atendimentos na plataforma *Repair Monitor*, com informações sobre o produto, o defeito, uma nota de reparabilidade dada pelo voluntário e o resultado do conserto. Com esses registros é possível ver quais consertos costumam dar certo e o que aparece com mais frequência quando eles falham.
+Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009: um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma RepairMonitor, uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.
 
 Neste trabalho analisamos os atendimentos registrados entre `r format(resultados$visao_geral$data_ini, "%Y")` e `r format(resultados$visao_geral$data_fim, "%Y")`. Nossos objetivos foram:
 
