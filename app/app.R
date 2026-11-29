@@ -62,7 +62,7 @@ tabela <- function(df, altura = "300px") {
       scrollCollapse = TRUE,
       scrollX = TRUE,
       dom = "t",
-      language = list(zeroRecords = "Nenhum registro encontrado")
+      language = list(zeroRecords = "Nenhum registro encontrado", decimal = ",", thousands = ".")
     )
   )
 }
@@ -232,14 +232,15 @@ cabecalho <- function(id) {
 }
 
 # layout padrão de cada aba: filtros à esquerda, gráfico e tabela à direita
-aba <- function(titulo, id, filtros, nota = NULL) {
+aba <- function(titulo, id, filtros, nota = NULL, hover = NULL) {
   nav_panel(
     titulo,
     layout_sidebar(
       sidebar = do.call(sidebar, c(list(width = 270, title = "Filtros", bg = "#ffffff"), filtros)),
       if (!is.null(nota)) div(class = "nota-aba", nota),
       card(full_screen = TRUE, cabecalho(paste0("g", id)),
-           card_body(plotOutput(paste0("graf_", id), height = "440px"))),
+           card_body(plotOutput(paste0("graf_", id), height = "440px", hover = hover),
+                     if (!is.null(hover)) div(class = "nota-aba", textOutput(paste0("hover_", id))))),
       card(full_screen = TRUE, cabecalho(paste0("t", id)),
            card_body(DTOutput(paste0("tab_", id))))
     )
@@ -256,7 +257,7 @@ sel_categoria <- function(id) {
 }
 sel_anos <- function(id, valor = c(2017, 2025)) {
   sliderInput(id, "Período", min = 2015, max = 2026, value = valor,
-              step = 1, sep = "")
+              step = 1, sep = "", ticks = FALSE)
 }
 
 # ==============================================================================
@@ -277,7 +278,7 @@ ui <- page_navbar(
       sidebar = sidebar(
         width = 270, title = "Filtros", bg = "#ffffff",
         sel_paises("pan_paises"),
-        sel_anos("pan_anos", c(2015, 2026))
+        sel_anos("pan_anos", c(2017, 2025))
       ),
       div(class = "nota-aba",
           "Consertos registrados em Repair Cafés de 25 países entre 2015 e 2026.",
@@ -309,8 +310,7 @@ ui <- page_navbar(
                        "Taxa de conserto completo" = "taxa")),
         sel_paises("evo_paises", max = 4, rotulo = "Comparar países (até 4)"),
         sel_anos("evo_anos")
-      ),
-      "A queda em 2020 e 2021 coincide com a pandemia de COVID-19."),
+      )),
   
   # ---- 3. Países (mapa) -------------------------------------------------------
   aba("Países", "pai",
@@ -319,19 +319,20 @@ ui <- page_navbar(
                      c("Taxa de conserto completo" = "taxa",
                        "Consertos registrados" = "n",
                        "Cafés" = "cafes")),
-        radioButtons("pai_regiao", "Região", c("Europa", "Mundo"), inline = TRUE),
+        radioButtons("pai_regiao", "Região", c("Mundo", "Europa"), inline = TRUE),
         sliderInput("pai_min", "Mínimo de consertos para colorir o país",
-                    min = 0, max = 2000, value = 100, step = 50),
+                    min = 0, max = 2000, value = 100, step = 50, ticks = FALSE),
         sel_categoria("pai_cat")
       ),
-      "Países com poucos registros ficam em cinza, porque a taxa deles é instável."),
+      "Países com poucos registros ficam em cinza, porque a taxa deles é instável.",
+      hover = hoverOpts("pai_hover", delay = 100, delayType = "debounce")),
   
   # ---- 4. Crescimento dos cafés ----------------------------------------------
   aba("Crescimento", "cre",
       list(
-        selectInput("cre_ini", "Ano inicial", anos_completos, selected = 2019),
-        selectInput("cre_fim", "Ano final", anos_completos, selected = 2025),
-        sliderInput("cre_top", "Quantos países mostrar", 3, 17, 10)
+        selectInput("cre_ini", "Ano inicial", 2015:2026, selected = 2019),
+        selectInput("cre_fim", "Ano final", 2015:2026, selected = 2025),
+        sliderInput("cre_top", "Quantos países mostrar", 3, 17, 10, ticks = FALSE)
       ),
       "Café ativo = café com pelo menos um conserto registrado no ano."),
   
@@ -339,7 +340,7 @@ ui <- page_navbar(
   aba("Categorias", "cat",
       list(
         sel_paises("cat_paises"),
-        sel_anos("cat_anos", c(2015, 2026)),
+        sel_anos("cat_anos", c(2017, 2025)),
         radioButtons("cat_modo", "Visualização",
                      c("Resultado completo (3 níveis)" = "todos",
                        "Taxa de conserto com IC 95%" = "taxa"))
@@ -352,8 +353,8 @@ ui <- page_navbar(
                      c("Tipo de produto" = "produto", "Marca" = "marca"),
                      inline = TRUE),
         sel_categoria("pro_cat"),
-        sliderInput("pro_min", "Mínimo de consertos", 50, 2000, 300, step = 50),
-        sliderInput("pro_top", "Quantos mostrar", 5, 25, 12),
+        sliderInput("pro_min", "Mínimo de consertos", 50, 2000, 300, step = 50, ticks = FALSE),
+        sliderInput("pro_top", "Quantos mostrar", 5, 25, 12, ticks = FALSE),
         radioButtons("pro_lado", "Ranking", inline = TRUE,
                      c("Maiores taxas" = "maior", "Menores taxas" = "menor"))
       ),
@@ -365,7 +366,7 @@ ui <- page_navbar(
         sel_categoria("ida_cat"),
         radioButtons("ida_largura", "Tamanho das faixas",
                      c("5 anos" = 5, "10 anos" = 10), inline = TRUE),
-        sliderInput("ida_max", "Idade máxima (anos)", 10, 80, 50, step = 5),
+        sliderInput("ida_max", "Idade máxima (anos)", 10, 80, 50, step = 5, ticks = FALSE),
         radioButtons("ida_tabela", "Tabela",
                      c("Taxa por faixa de idade" = "faixa",
                        "Modelo logístico (razões de chances)" = "modelo"))
@@ -387,7 +388,7 @@ ui <- page_navbar(
   aba("Falhas", "mot",
       list(
         sel_categoria("mot_cat"),
-        sel_anos("mot_anos", c(2015, 2026)),
+        sel_anos("mot_anos", c(2017, 2025)),
         checkboxGroupInput("mot_res", "Resultado do conserto",
                            c("Não consertado", "Parcial"),
                            selected = c("Não consertado", "Parcial"))
@@ -456,7 +457,7 @@ server <- function(input, output, session) {
       mutate(Taxa = pct(taxa), Consertos = num(Consertos)) %>%
       select(-taxa) %>%
       tabela("270px")
-  })
+  }, server = FALSE)
   
   # ---- 2. Evolução ------------------------------------------------------------
   nomes_metrica <- c(n = "Consertos registrados", cafes = "Cafés ativos",
@@ -486,7 +487,17 @@ server <- function(input, output, session) {
   output$graf_evo <- renderPlot(res = 96, {
     d <- dados_evo()
     req(nrow(d) > 0)
-    g <- ggplot(d, aes(x = ano, y = .data[[input$evo_metrica]], color = grupo)) +
+    # faixa da pandemia (2020 e 2021), só quando esses anos estão no filtro
+    tem_pandemia <- input$evo_anos[1] <= 2021 && input$evo_anos[2] >= 2020
+    g <- ggplot(d, aes(x = ano, y = .data[[input$evo_metrica]], color = grupo))
+    if (tem_pandemia) {
+      g <- g +
+        annotate("rect", xmin = 2019.5, xmax = 2021.5, ymin = -Inf, ymax = Inf,
+                 fill = cor_clara, alpha = 0.6) +
+        annotate("text", x = 2020.5, y = Inf, label = "Pandemia de COVID-19",
+                 vjust = 1.5, size = 3.5, color = cinza_texto)
+    }
+    g <- g +
       geom_line(linewidth = 1) +
       geom_point(size = 3, stroke = 1.2, fill = "white", shape = 21) +
       scale_x_continuous(breaks = seq(2015, 2026, 1)) +
@@ -510,7 +521,7 @@ server <- function(input, output, session) {
                 `Cafés ativos` = cafes, `Conserto completo` = pct(taxa))
     if (length(input$evo_paises) == 0) d <- select(d, -País)
     tabela(d)
-  })
+  }, server = FALSE)
   
   # ---- 3. Países (mapa) -------------------------------------------------------
   dados_pai <- reactive({
@@ -556,11 +567,26 @@ server <- function(input, output, session) {
     }
     
     limites <- if (input$pai_regiao == "Europa") {
-      coord_quickmap(xlim = c(-11, 30), ylim = c(35, 62))
+      coord_quickmap(xlim = c(-25, 45), ylim = c(34, 71))
     } else {
       coord_quickmap(ylim = c(-50, 80))
     }
     g + limites + tema_mapa()
+  })
+  
+  # texto embaixo do mapa com os dados do país sob o mouse
+  output$hover_pai <- renderText({
+    h <- input$pai_hover
+    if (is.null(h)) return("Passe o mouse sobre um país para ver os números.")
+    regiao <- map.where("world", h$x, h$y)
+    if (is.na(regiao)) return("Passe o mouse sobre um país para ver os números.")
+    regiao <- sub(":.*", "", regiao)   # "UK:Great Britain" vira "UK"
+    d <- dados_pai() %>%
+      mutate(region = unname(nome_no_mapa[pais_sigla])) %>%
+      filter(region == regiao)
+    if (nrow(d) == 0) return("Sem consertos registrados neste país.")
+    paste0(d$pais, ": ", pct(d$taxa), " de conserto completo · ",
+           num(d$n), " consertos · ", d$cafes, " cafés")
   })
   
   output$tab_pai <- renderDT({
@@ -571,7 +597,7 @@ server <- function(input, output, session) {
                 `Conserto completo` = pct(taxa),
                 `IC 95%` = paste0(num(100 * ic_inf, 1), "–", pct(ic_sup))) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 4. Crescimento ---------------------------------------------------------
   dados_cre <- reactive({
@@ -617,7 +643,7 @@ server <- function(input, output, session) {
              !!paste("Cafés em", input$cre_fim) := fim,
              Crescimento = crescimento) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 5. Categorias ----------------------------------------------------------
   dados_cat <- reactive({
@@ -679,7 +705,7 @@ server <- function(input, output, session) {
       formatar_taxas() %>%
       rename(Consertos = n) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 6. Produtos e marcas ---------------------------------------------------
   dados_pro <- reactive({
@@ -727,7 +753,7 @@ server <- function(input, output, session) {
       formatar_taxas() %>%
       rename(Consertos = n) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 7. Idade do produto ----------------------------------------------------
   dados_ida <- reactive({
@@ -790,7 +816,7 @@ server <- function(input, output, session) {
         rename(Consertos = n) %>%
         tabela()
     }
-  })
+  }, server = FALSE)
   
   # ---- 8. Reparabilidade ------------------------------------------------------
   dados_rep <- reactive({
@@ -850,7 +876,7 @@ server <- function(input, output, session) {
                 Mediana = median(reparabilidade),
                 `Desvio padrão` = num(sd(reparabilidade), 2)) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 9. Motivos de falha ----------------------------------------------------
   dados_mot <- reactive({
@@ -888,7 +914,7 @@ server <- function(input, output, session) {
     dados_mot() %>%
       transmute(Motivo = motivo_falha, Registros = num(n), Proporção = pct(prop)) %>%
       tabela()
-  })
+  }, server = FALSE)
   
   # ---- 10. Fontes de informação -----------------------------------------------
   dados_fon <- reactive({
@@ -936,7 +962,7 @@ server <- function(input, output, session) {
       formatar_taxas() %>%
       rename(Consultas = n) %>%
       tabela()
-  })
+  }, server = FALSE)
 }
 
 shinyApp(ui, server)
