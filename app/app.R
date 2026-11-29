@@ -22,6 +22,7 @@ reparos    <- readRDS("dados/reparos.rds")
 resultados <- readRDS("dados/resultados.rds")
 
 anos_completos <- 2017:2025
+todos_anos     <- sort(unique(reparos$ano))   # 2015 a 2026, direto dos dados
 lista_paises     <- sort(unique(reparos$pais))
 lista_categorias <- sort(unique(reparos$categoria))
 lista_motivos    <- sort(unique(na.omit(reparos$motivo_falha)))
@@ -255,8 +256,8 @@ sel_paises <- function(id, max = NULL, rotulo = "Países") {
 sel_categoria <- function(id) {
   selectInput(id, "Categoria", choices = c("Todas", lista_categorias))
 }
-sel_anos <- function(id, valor = c(2017, 2025)) {
-  sliderInput(id, "Período", min = 2015, max = 2026, value = valor,
+sel_anos <- function(id, valor = range(anos_completos)) {
+  sliderInput(id, "Período", min = min(todos_anos), max = max(todos_anos), value = valor,
               step = 1, sep = "", ticks = FALSE)
 }
 
@@ -278,7 +279,7 @@ ui <- page_navbar(
       sidebar = sidebar(
         width = 270, title = "Filtros", bg = "#ffffff",
         sel_paises("pan_paises"),
-        sel_anos("pan_anos", c(2017, 2025))
+        sel_anos("pan_anos")
       ),
       div(class = "nota-aba",
           "Consertos registrados em Repair Cafés de 25 países entre 2015 e 2026.",
@@ -330,8 +331,8 @@ ui <- page_navbar(
   # ---- 4. Crescimento dos cafés ----------------------------------------------
   aba("Crescimento", "cre",
       list(
-        selectInput("cre_ini", "Ano inicial", 2015:2026, selected = 2019),
-        selectInput("cre_fim", "Ano final", 2015:2026, selected = 2025),
+        selectInput("cre_ini", "Ano inicial", todos_anos, selected = 2019),
+        selectInput("cre_fim", "Ano final", todos_anos, selected = 2025),
         sliderInput("cre_top", "Quantos países mostrar", 3, 17, 10, ticks = FALSE)
       ),
       "Café ativo = café com pelo menos um conserto registrado no ano."),
@@ -340,7 +341,7 @@ ui <- page_navbar(
   aba("Categorias", "cat",
       list(
         sel_paises("cat_paises"),
-        sel_anos("cat_anos", c(2017, 2025)),
+        sel_anos("cat_anos"),
         radioButtons("cat_modo", "Visualização",
                      c("Resultado completo (3 níveis)" = "todos",
                        "Taxa de conserto com IC 95%" = "taxa"))
@@ -388,7 +389,7 @@ ui <- page_navbar(
   aba("Falhas", "mot",
       list(
         sel_categoria("mot_cat"),
-        sel_anos("mot_anos", c(2017, 2025)),
+        sel_anos("mot_anos"),
         checkboxGroupInput("mot_res", "Resultado do conserto",
                            c("Não consertado", "Parcial"),
                            selected = c("Não consertado", "Parcial"))
@@ -500,7 +501,7 @@ server <- function(input, output, session) {
     g <- g +
       geom_line(linewidth = 1) +
       geom_point(size = 3, stroke = 1.2, fill = "white", shape = 21) +
-      scale_x_continuous(breaks = seq(2015, 2026, 1)) +
+      scale_x_continuous(breaks = todos_anos) +
       scale_color_manual(values = paleta_series) +
       labs(x = NULL, y = NULL, color = NULL) +
       tema_app() +
@@ -945,7 +946,7 @@ server <- function(input, output, session) {
       geom_line(linewidth = 1) +
       geom_point(size = 2.8, fill = "white", shape = 21, stroke = 1.2) +
       scale_color_manual(values = cores_fontes) +
-      scale_x_continuous(breaks = seq(2015, 2026, 1)) +
+      scale_x_continuous(breaks = todos_anos) +
       labs(x = NULL, y = NULL, color = NULL) +
       tema_app() +
       theme(panel.grid.major.x = element_blank())
