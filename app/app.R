@@ -279,7 +279,7 @@ ui <- page_navbar(
       sidebar = sidebar(
         width = 270, title = "Filtros", bg = "#ffffff",
         sel_paises("pan_paises"),
-        sel_anos("pan_anos")
+        sel_anos("pan_anos", range(todos_anos))
       ),
       div(class = "nota-aba",
           "Consertos registrados em Repair Cafés de 25 países entre 2015 e 2026.",
@@ -331,8 +331,8 @@ ui <- page_navbar(
   # ---- 4. Crescimento dos cafés ----------------------------------------------
   aba("Crescimento", "cre",
       list(
-        selectInput("cre_ini", "Ano inicial", todos_anos, selected = 2019),
-        selectInput("cre_fim", "Ano final", todos_anos, selected = 2025),
+        selectInput("cre_ini", "Ano inicial", anos_completos, selected = 2019),
+        selectInput("cre_fim", "Ano final", anos_completos, selected = 2025),
         sliderInput("cre_top", "Quantos países mostrar", 3, 17, 10, ticks = FALSE)
       ),
       "Café ativo = café com pelo menos um conserto registrado no ano."),
@@ -341,7 +341,7 @@ ui <- page_navbar(
   aba("Categorias", "cat",
       list(
         sel_paises("cat_paises"),
-        sel_anos("cat_anos"),
+        sel_anos("cat_anos", range(todos_anos)),
         radioButtons("cat_modo", "Visualização",
                      c("Resultado completo (3 níveis)" = "todos",
                        "Taxa de conserto com IC 95%" = "taxa"))
@@ -389,7 +389,7 @@ ui <- page_navbar(
   aba("Falhas", "mot",
       list(
         sel_categoria("mot_cat"),
-        sel_anos("mot_anos"),
+        sel_anos("mot_anos", range(todos_anos)),
         checkboxGroupInput("mot_res", "Resultado do conserto",
                            c("Não consertado", "Parcial"),
                            selected = c("Não consertado", "Parcial"))
@@ -443,7 +443,7 @@ server <- function(input, output, session) {
                 hjust = -0.08) +
       scale_fill_manual(values = cores_resultado) +
       scale_x_continuous(labels = label_percent(decimal.mark = ","),
-                         limits = c(0, 0.85), expand = c(0, 0)) +
+                         expand = expansion(mult = c(0, 0.35))) +   # espaço à direita para o rótulo
       labs(x = NULL, y = NULL) +
       tema_app() +
       theme(panel.grid.major.y = element_blank())
