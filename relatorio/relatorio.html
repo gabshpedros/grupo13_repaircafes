@@ -2353,7 +2353,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Data de Publicação</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">29/11/2026</p>
+        <p class="date">30/11/2026</p>
       </div>
     </div>
     
@@ -2427,8 +2427,8 @@ div.sourceCode { background: #faf5ee; }
 <h1 data-number="2"><span class="header-section-number">2</span> Materiais e Métodos</h1>
 <section id="sec-dados" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-dados"><span class="header-section-number">2.1</span> Fonte dos dados e limpeza</h2>
-<p>Os dados vêm do <em>TidyTuesday</em> de 07/04/2026, que disponibilizou uma extração do <em>Repair Monitor</em>, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: <code>repairs.csv</code>, com os dados de cada atendimento, e <code>repairs_text.csv</code>, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha 178.749 registros.</p>
-<p>A limpeza foi feita no R (versão 4.6.1) com os pacotes do <code>tidyverse</code> (Wickham et al., 2019), no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
+<p>Os dados vêm do <em>TidyTuesday</em> de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do <em>Repair Monitor</em>, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: <code>repairs.csv</code>, com os dados de cada atendimento, e <code>repairs_text.csv</code>, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha 178.749 registros.</p>
+<p>A limpeza foi feita no R (versão 4.6.1) com os pacotes do <code>tidyverse</code> (WICKHAM et al., 2019), no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
 <ul>
 <li>tiramos 66 linhas cujo <code>repair_id</code> aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;</li>
 <li>deixamos o resultado em três níveis (<em>Não consertado</em>, <em>Parcial</em> e <em>Consertado</em>). Alguns registros vinham com “ja” (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;</li>
@@ -2753,10 +2753,11 @@ Figura 4: Participação de cada fonte de informação técnica nas consultas r
 <ul>
 <li>AGRESTI, A. <strong>An Introduction to Categorical Data Analysis</strong>. 3. ed. Hoboken: Wiley, 2019.</li>
 <li>CHARTER, M.; KEILLER, S. <strong>Grassroots Innovation and the Circular Economy: A Global Survey of Repair Cafés and Hackerspaces</strong>. Farnham: The Centre for Sustainable Design, University for the Creative Arts, 2014.</li>
+<li>DATA SCIENCE LEARNING COMMUNITY. <strong>Repair Cafes Worldwide</strong>. TidyTuesday, 7 abr. 2026. Disponível em: <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md" class="uri">https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md</a>. Acesso em: 22 nov. 2026.</li>
 <li>HOSMER, D. W.; LEMESHOW, S.; STURDIVANT, R. X. <strong>Applied Logistic Regression</strong>. 3. ed. Hoboken: Wiley, 2013.</li>
 <li>KRUSKAL, W. H.; WALLIS, W. A. Use of ranks in one-criterion variance analysis. <strong>Journal of the American Statistical Association</strong>, v. 47, n. 260, p. 583-621, 1952.</li>
-<li>OPEN REPAIR ALLIANCE. <strong>Open Repair Data Standard &amp; Repair Monitor Dataset</strong>. 2026. Disponível em: <a href="https://openrepair.org" class="uri">https://openrepair.org</a>. Acesso em: 24 nov. 2026.</li>
 <li>R CORE TEAM. <strong>R: A Language and Environment for Statistical Computing</strong>. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>.</li>
+<li>REPAIR CAFÉ INTERNATIONAL. <strong>Repair Monitor</strong>. 2026. Disponível em: <a href="https://dashboard.repairmonitor.org" class="uri">https://dashboard.repairmonitor.org</a>. Acesso em: 22 nov. 2026.</li>
 <li>WICKHAM, H. et al. Welcome to the tidyverse. <strong>Journal of Open Source Software</strong>, v. 4, n. 43, p. 1686, 2019. DOI: 10.21105/joss.01686.</li>
 <li>WILSON, E. B. Probable inference, the law of succession, and statistical inference. <strong>Journal of the American Statistical Association</strong>, v. 22, n. 158, p. 209-212, 1927.</li>
 </ul>

@@ -7,10 +7,10 @@
 **Integrantes:**
 
 - Igor Marcon
-- Kevin Schelesting 
+- Kevin Schelesting
 - Gabriele Henrique Pedro Sardá
-- Gabriel
-- Vinicius
+- Gabriel Monte Jorge
+- Vinícius Eduardo Batista
 
 **Apresentação:**
 
@@ -25,11 +25,13 @@
 ├── data/
 │   ├── raw/                      # dados originais (não versionados, baixados pelo script)
 │   ├── reparos.rds               # base tratada usada no relatório e no app
-│   └── resultados.rds            # tabelas e testes da análise
-├── relatorio/                    # relatório em Quarto (.qmd)
+│   ├── resultados.rds            # tabelas e testes da análise
+│   └── resumo_limpeza.rds        # números da limpeza citados no relatório
+├── relatorio/
+│   ├── relatorio.qmd             # relatório em Quarto
+│   └── relatorio.html            # relatório renderizado
 └── app/
-    ├── app.R                     # interface e servidor do Shiny (10 abas)
-    ├── funcoes.R                 # pacotes, dados e funções auxiliares
+    ├── app.R                     # aplicativo Shiny completo (10 abas)
     └── dados/                    # cópia de reparos.rds e resultados.rds usada pelo app
 ```
 
@@ -38,7 +40,14 @@
 1. Abra o arquivo `grupo13_repaircafes.Rproj` no RStudio.
 2. Rode `R/01_importacao_limpeza.R` para baixar e tratar os dados.
 3. Rode `R/02_analise.R` para gerar os resultados da análise.
-4. Para abrir o app: `shiny::runApp("app")`. 
+4. Copie os dados para a pasta do app:
+   ```r
+   file.copy(c("data/reparos.rds", "data/resultados.rds"), "app/dados", overwrite = TRUE)
+   ```
+5. Para gerar o relatório: `quarto render relatorio/relatorio.qmd`.
+6. Para abrir o app: `shiny::runApp("app")`.
+
+Pacotes usados: `tidyverse`, `broom`, `knitr`, `shiny`, `bslib`, `DT`, `maps` e `scales`.
 
 ## Declaração de uso de IA
 

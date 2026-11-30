@@ -131,9 +131,9 @@ Neste trabalho analisamos os atendimentos registrados entre `r format(resultados
 
 ## Fonte dos dados e limpeza {#sec-dados}
 
-Os dados vêm do *TidyTuesday* de 07/04/2026, que disponibilizou uma extração do *Repair Monitor*, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: `repairs.csv`, com os dados de cada atendimento, e `repairs_text.csv`, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha `r fmt_int(resumo_limpeza$n_original)` registros.
+Os dados vêm do *TidyTuesday* de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do *Repair Monitor*, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: `repairs.csv`, com os dados de cada atendimento, e `repairs_text.csv`, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha `r fmt_int(resumo_limpeza$n_original)` registros.
 
-A limpeza foi feita no R (versão `r getRversion()`) com os pacotes do `tidyverse` (Wickham et al., 2019), no script `R/01_importacao_limpeza.R`. Os passos foram:
+A limpeza foi feita no R (versão `r getRversion()`) com os pacotes do `tidyverse` (WICKHAM et al., 2019), no script `R/01_importacao_limpeza.R`. Os passos foram:
 
 - tiramos `r fmt_int(resumo_limpeza$n_ids_repetidos)` linhas cujo `repair_id` aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;
 - deixamos o resultado em três níveis (*Não consertado*, *Parcial* e *Consertado*). Alguns registros vinham com "ja" (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;
@@ -312,10 +312,11 @@ De modo geral, o estudo permitiu identificar quais características aparecem ass
 
 * AGRESTI, A. **An Introduction to Categorical Data Analysis**. 3. ed. Hoboken: Wiley, 2019.
 * CHARTER, M.; KEILLER, S. **Grassroots Innovation and the Circular Economy: A Global Survey of Repair Cafés and Hackerspaces**. Farnham: The Centre for Sustainable Design, University for the Creative Arts, 2014.
+* DATA SCIENCE LEARNING COMMUNITY. **Repair Cafes Worldwide**. TidyTuesday, 7 abr. 2026. Disponível em: <https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md>. Acesso em: 22 nov. 2026.
 * HOSMER, D. W.; LEMESHOW, S.; STURDIVANT, R. X. **Applied Logistic Regression**. 3. ed. Hoboken: Wiley, 2013.
 * KRUSKAL, W. H.; WALLIS, W. A. Use of ranks in one-criterion variance analysis. **Journal of the American Statistical Association**, v. 47, n. 260, p. 583-621, 1952.
-* OPEN REPAIR ALLIANCE. **Open Repair Data Standard & Repair Monitor Dataset**. 2026. Disponível em: <https://openrepair.org>. Acesso em: 24 nov. 2026.
 * R CORE TEAM. **R: A Language and Environment for Statistical Computing**. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: <https://www.R-project.org/>.
+* REPAIR CAFÉ INTERNATIONAL. **Repair Monitor**. 2026. Disponível em: <https://dashboard.repairmonitor.org>. Acesso em: 22 nov. 2026.
 * WICKHAM, H. et al. Welcome to the tidyverse. **Journal of Open Source Software**, v. 4, n. 43, p. 1686, 2019. DOI: 10.21105/joss.01686.
 * WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927.
 
