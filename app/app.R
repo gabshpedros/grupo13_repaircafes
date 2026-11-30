@@ -130,13 +130,14 @@ cores_resultado <- c("Não consertado" = "#d2a679",   # latte
                      "Consertado"     = "#4a2c1d")   # espresso
 
 # cardápio para categorias sem ordem
-paleta_series <- c("#a65f2c", "#3d73b5", "#d9953f", "#b34a62", "#7a9a48", "#7a5fa6")
-cores_fontes  <- c("Internet (sites e buscas)" = "#3d73b5",   # mirtilo
-                   "YouTube"                   = "#b34a62",   # frutas vermelhas
-                   "Manual ou fabricante"      = "#d9953f",   # caramelo
-                   "iFixit"                    = "#7a9a48",   # pistache
-                   "IA generativa"             = "#7a5fa6",   # lavanda
-                   "Outra"                     = "#a65f2c")   # grão de café
+paleta_series <- c("#2a1a12", "#4a2c1d", "#78482c", "#a86e36", "#d9953f", "#c9bcae")
+
+cores_fontes  <- c("Internet (sites e buscas)" = "#2a1a12",   # espresso escuro
+                   "YouTube"                   = "#4a2c1d",   # espresso (cor_principal)
+                   "Manual ou fabricante"      = "#78482c",   # transição espresso/caramelo
+                   "iFixit"                    = "#a86e36",   # caramelo fechado
+                   "IA generativa"             = "#d9953f",   # caramelo (cor_detalhe)
+                   "Outra"                     = "#c9bcae")   # espuma / neutro
 
 # mapa: do creme ao espresso (uma cor só, do claro ao escuro)
 rampa_mapa <- c("#f1e3cf", "#d9b48c", "#b0805a", "#7a4f33", "#4a2c1d")
