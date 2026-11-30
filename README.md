@@ -29,7 +29,6 @@
 ├── relatorio/                    # relatório em Quarto (.qmd)
 └── app/
     ├── app.R                     # interface e servidor do Shiny (10 abas)
-    ├── funcoes.R                 # pacotes, dados e funções auxiliares
     └── dados/                    # cópia de reparos.rds e resultados.rds usada pelo app
 ```
 
