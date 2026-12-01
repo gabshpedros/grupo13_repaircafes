@@ -29,10 +29,15 @@
 │   └── resumo_limpeza.rds        # números da limpeza citados no relatório
 ├── relatorio/
 │   ├── relatorio.qmd             # relatório em Quarto
-│   └── relatorio.html            # relatório renderizado
-└── app/
-    ├── app.R                     # aplicativo Shiny completo (10 abas)
-    └── dados/                    # cópia de reparos.rds e resultados.rds usada pelo app
+│   ├── relatorio.html            # relatório renderizado
+│   ├── referencias.bib           # referências bibliográficas (BibTeX)
+│   └── abnt.csl                  # estilo de citação ABNT
+├── app/
+│   ├── app.R                     # aplicativo Shiny completo (10 abas)
+│   └── dados/                    # cópia de reparos.rds e resultados.rds usada pelo app
+├── grupo13_repaircafes.Rproj     # projeto do RStudio
+├── .gitignore
+└── README.md
 ```
 
 ## Como reproduzir
