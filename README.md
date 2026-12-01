@@ -82,7 +82,5 @@ Conforme recuperado do histórico de conversas das ferramentas utilizadas:
 > Revise os textos exibidos ao usuário (títulos, nomes das abas, rótulos dos filtros, legendas, títulos de eixos e notas), corrigindo ortografia e acentuação e padronizando a escrita em português. Não altere o sentido dos textos.
 >
 > Ao final, devolva o código completo com essas alterações e uma lista resumida do que foi modificado.
-(2) corrija os nomes e a acentuação dos textos que aparecem para o usuário (títulos, abas, rótulos e legendas). 
-Me devolva o código completo com essas alterações .
 
 
