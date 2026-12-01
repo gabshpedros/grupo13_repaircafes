@@ -297,10 +297,12 @@ A comparação entre os países também apontou diferenças, mas a associação 
 É importante considerar que os dados utilizados representam apenas os atendimentos registrados na plataforma Repair Monitor. Portanto, os resultados não necessariamente representam todos os Repair Cafés existentes, principalmente aqueles que não registram suas atividades. Além disso, algumas informações dependem do preenchimento dos voluntários, o que pode gerar registros incompletos. Por exemplo, o modelo logístico usa apenas os registros com ano de fabricação informado, que podem não representar a base toda. Também é preciso considerar que os registros não são independentes, pois vêm de `r fmt_int(resumo_limpeza$n_cafes)` cafés e cerca de metade deles é dos Países Baixos, o que tende a deixar os p-valores menores do que deveriam.
 
 De modo geral, o estudo permitiu identificar quais características aparecem associadas aos melhores resultados nos atendimentos. Mais do que apontar uma única causa para o sucesso dos reparos, os dados mostram que o tipo de produto, sua condição de reparabilidade e as dificuldades encontradas durante o atendimento precisam ser considerados em conjunto para entender por que alguns consertos são concluídos e outros não.
+
+
 ::: {.callout-note}
 # Declaração de Uso de Inteligência Artificial
 
-Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. Especificamente, os assistentes Claude (Anthropic) e Google AI Studio foram utilizados como ferramenta de apoio na revisão da redação acadêmica e na depuração do código R para visualização de dados. Todas as análises estatísticas, interpretações dos resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a apoio na escrita, formatação e depuração de código, não na condução das análises. Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
+Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. Especificamente, os assistentes Claude (Anthropic) e Google AI Studio foram utilizados como ferramenta de apoio na revisão da redação acadêmica e na depuração do código R para visualização de dados. O Claude também apoiou o grupo na conversão das referências bibliográficas para o formato BibTeX. Todas as análises estatísticas, interpretações dos resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a apoio na escrita, formatação e depuração de código, não na condução das análises. Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
 :::
 
 # Referências Bibliográficas {#sec-referencias}
