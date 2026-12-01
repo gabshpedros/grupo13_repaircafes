@@ -83,6 +83,6 @@ Conforme recuperado do histórico de conversas das ferramentas utilizadas:
 >
 > Ao final, devolva o código completo com essas alterações e uma lista resumida do que foi modificado.
 (2) corrija os nomes e a acentuação dos textos que aparecem para o usuário (títulos, abas, rótulos e legendas). 
-Me devolva o código completo com essas alterações.
+Me devolva o código completo com essas alterações .
 
 
