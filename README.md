@@ -53,7 +53,7 @@ Pacotes usados: `tidyverse`, `broom`, `knitr`, `shiny`, `bslib`, `DT`, `maps` e 
 
 Em conformidade com as diretrizes da disciplina, declara-se que ferramentas de inteligência artificial generativa foram utilizadas como apoio em diferentes etapas do projeto.
 
-Na elaboração do relatório, as ferramentas foram utilizadas como suporte à estruturação do documento em Quarto Markdown, à revisão da redação acadêmica e à depuração de código R para visualização de dados. Todas as análises estatísticas, interpretações e validações dos resultados foram conduzidas e verificadas pelos integrantes do grupo.
+Na elaboração do relatório, as ferramentas foram utilizadas como suporte à revisão da redação acadêmica e à depuração de código R para visualização de dados. Todas as análises estatísticas, interpretações e validações dos resultados foram conduzidas e verificadas pelos integrantes do grupo.
 
 No desenvolvimento do aplicativo Shiny, foram utilizadas pontualmente as ferramentas Claude (Anthropic) e Google AI Studio, com o objetivo de otimizar duas tarefas:
 
