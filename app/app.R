@@ -3,11 +3,11 @@
 #
 # Declaração de Uso de Inteligência Artificial:
 # Este aplicativo utilizou ferramentas de inteligência artificial (IA) como
-# ferramenta de apoio . Especificamente, os assistentes Claude (Anthropic) e
+# ferramenta da apoio . Especificamente, os assistentes Claude (Anthropic) e
 # Google AI Studio foram utilizados para ajudar a criar os comentários
-# explicativos no código e a revisão dos nomes, além da acentuação exibida na
-# interface. A estrutura, a lógica de programação, os gráficos e o conteúdo de
-# cada aba são de responsabilidade exclusiva de nós autores. Declaramos que
+# explicativos no código e a revisão dos nomes, textos e acentuação exibidas
+# na interface. A estrutura, a lógica de programação, os gráficos e o conteúdo
+# de cada aba são de responsabilidade exclusiva de nós autores. Declaramos que
 # revisamos criticamente todo o conteúdo gerado com auxílio de IA.
 # ------------------------------------------------------------------------------
 
