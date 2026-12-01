@@ -71,7 +71,7 @@ O uso da inteligência artificial ficou restrito ao apoio técnico, textual e de
 
 ### Prompt utilizado no desenvolvimento do aplicativo
 
-Conforme recuperado do histórico de conversas das ferramentas utilizadas:
+Conforme histórico de conversas das ferramentas utilizadas:
 
 > Vou te enviar o código de um aplicativo Shiny em R (`app.R`), desenvolvido pelo nosso grupo. Preciso de apoio com duas tarefas, sem alterar o funcionamento do aplicativo.
 >
