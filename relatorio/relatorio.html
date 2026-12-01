@@ -11,6 +11,7 @@
 <meta name="author" content="Gabriele Henrique Pedro Sardá">
 <meta name="author" content="Gabriel Monte Jorge">
 <meta name="author" content="Vinícius Eduardo Batista">
+<meta name="dcterms.date" content="2026-01-12">
 
 <title>Repair Cafés pelo mundo: o que dá para consertar?</title>
 <style>
@@ -2354,7 +2355,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Data de Publicação</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">30/11/2026</p>
+        <p class="date">01/12/2026</p>
       </div>
     </div>
     
@@ -2414,7 +2415,7 @@ div.sourceCode { background: #faf5ee; }
 <section id="sec-introducao" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
 <p>Ao longo do século XXI, tornou-se cada vez mais comum o descarte descontrolado dos mais diversos itens, mesmo quando muitos deles poderiam ser recuperados com pequenos reparos feitos pelos próprios donos. Em grande parte, as pessoas esqueceram que podem consertar seus objetos, especialmente as gerações mais jovens, que cresceram em um mundo onde muitos produtos não são pensados para durar. Esse comportamento representa um risco a um futuro sustentável, no qual materiais deveriam ser usados e reutilizados continuamente.</p>
-<p>Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009: um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma RepairMonitor, uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.</p>
+<p>Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 (CHARTER; KEILLER, 2014): um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor (REPAIR CAFÉ INTERNATIONAL, 2026), uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.</p>
 <p>Neste trabalho analisamos os atendimentos registrados entre 2015 e 2026. Nossos objetivos foram:</p>
 <ol type="1">
 <li>Descrever os atendimentos e ver como a taxa de sucesso mudou ao longo dos anos;</li>
@@ -2428,7 +2429,7 @@ div.sourceCode { background: #faf5ee; }
 <section id="sec-dados" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-dados"><span class="header-section-number">2.1</span> Fonte dos dados e limpeza</h2>
 <p>Os dados vêm do <em>TidyTuesday</em> de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do <em>Repair Monitor</em>, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: <code>repairs.csv</code>, com os dados de cada atendimento, e <code>repairs_text.csv</code>, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha 178.749 registros.</p>
-<p>A limpeza foi feita no R (versão 4.5.0) com os pacotes do <code>tidyverse</code> (WICKHAM et al., 2019), no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
+<p>A limpeza foi feita no R (R CORE TEAM, 2026), versão 4.5.0, com os pacotes do <code>tidyverse</code> (WICKHAM et al., 2019), no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
 <ul>
 <li>tiramos 66 linhas cujo <code>repair_id</code> aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;</li>
 <li>deixamos o resultado em três níveis (<em>Não consertado</em>, <em>Parcial</em> e <em>Consertado</em>). Alguns registros vinham com “ja” (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;</li>
