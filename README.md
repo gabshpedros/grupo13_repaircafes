@@ -66,10 +66,22 @@ O uso da inteligência artificial ficou restrito ao apoio técnico, textual e de
 
 ### Prompt utilizado no desenvolvimento do aplicativo
 
-O texto original não foi armazenado. Portanto, o prompt abaixo foi reconstruído pelo grupo com base na solicitação realizada às ferramentas:
+Conforme recuperado do histórico de conversas das ferramentas utilizadas:
 
-> Vou te mandar o código de um aplicativo Shiny em R. Não mude a lógica, os nomes das funções nem o funcionamento do app. Quero só duas coisas: 
-(1) adicione comentários curtos, em português, explicando o que cada parte do código faz; 
+> Vou te enviar o código de um aplicativo Shiny em R (`app.R`), desenvolvido pelo nosso grupo. Preciso de apoio com duas tarefas, sem alterar o funcionamento do aplicativo.
+>
+> **Restrições:**
+> - Não altere a lógica, a estrutura, os nomes de funções, objetos, inputs ou outputs.
+> - Não adicione, remova ou reorganize abas, gráficos, tabelas ou filtros.
+> - Não modifique cálculos, filtros de dados ou parâmetros dos gráficos.
+>
+> **Tarefa 1 :**
+> Adicione comentários curtos e objetivos, em português, explicando o que cada bloco do código faz (carregamento dos dados, funções auxiliares, definição da interface, cada aba e cada parte do servidor). Os comentários devem ajudar quem lê o código pela primeira vez a entender sua organização.
+>
+> **Tarefa 2 :**
+> Revise os textos exibidos ao usuário (títulos, nomes das abas, rótulos dos filtros, legendas, títulos de eixos e notas), corrigindo ortografia e acentuação e padronizando a escrita em português. Não altere o sentido dos textos.
+>
+> Ao final, devolva o código completo com essas alterações e uma lista resumida do que foi modificado.
 (2) corrija os nomes e a acentuação dos textos que aparecem para o usuário (títulos, abas, rótulos e legendas). 
 Me devolva o código completo com essas alterações.
 
