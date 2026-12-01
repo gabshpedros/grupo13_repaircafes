@@ -118,7 +118,7 @@ theme_set(
 
 Ao longo do século XXI, tornou-se cada vez mais comum o descarte descontrolado dos mais diversos itens, mesmo quando muitos deles poderiam ser recuperados com pequenos reparos feitos pelos próprios donos. Em grande parte, as pessoas esqueceram que podem consertar seus objetos, especialmente as gerações mais jovens, que cresceram em um mundo onde muitos produtos não são pensados para durar. Esse comportamento representa um risco a um futuro sustentável, no qual materiais deveriam ser usados e reutilizados continuamente.
 
-Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009: um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma RepairMonitor, uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.
+Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 (CHARTER; KEILLER, 2014): um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor (REPAIR CAFÉ INTERNATIONAL, 2026), uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.
 
 Neste trabalho analisamos os atendimentos registrados entre `r format(resultados$visao_geral$data_ini, "%Y")` e `r format(resultados$visao_geral$data_fim, "%Y")`. Nossos objetivos foram:
 
@@ -133,7 +133,7 @@ Neste trabalho analisamos os atendimentos registrados entre `r format(resultados
 
 Os dados vêm do *TidyTuesday* de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do *Repair Monitor*, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: `repairs.csv`, com os dados de cada atendimento, e `repairs_text.csv`, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha `r fmt_int(resumo_limpeza$n_original)` registros.
 
-A limpeza foi feita no R (versão `r getRversion()`) com os pacotes do `tidyverse` (WICKHAM et al., 2019), no script `R/01_importacao_limpeza.R`. Os passos foram:
+A limpeza foi feita no R (R CORE TEAM, 2026), versão `r getRversion()`, com os pacotes do `tidyverse` (WICKHAM et al., 2019), no script `R/01_importacao_limpeza.R`. Os passos foram:
 
 - tiramos `r fmt_int(resumo_limpeza$n_ids_repetidos)` linhas cujo `repair_id` aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;
 - deixamos o resultado em três níveis (*Não consertado*, *Parcial* e *Consertado*). Alguns registros vinham com "ja" (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;
