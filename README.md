@@ -57,7 +57,7 @@ Na elaboração do relatório, as ferramentas foram utilizadas como suporte à e
 
 No desenvolvimento do aplicativo Shiny, foram utilizadas pontualmente as ferramentas Claude (Anthropic) e Google AI Studio, com o objetivo de otimizar duas tarefas:
 
-1. Elaboração de comentários explicativos no código do aplicativo (`app/app.R` e `app/funcoes.R`);
+1. Elaboração de comentários explicativos no código do aplicativo (`app/app.R`);
 2. Revisão dos nomes, textos e acentuação dos elementos exibidos na interface, como títulos, abas, rótulos e legendas.
 
 A estrutura do aplicativo, a lógica de programação, a elaboração dos gráficos e a definição do conteúdo apresentado em cada aba foram desenvolvidas pelo grupo. Todas as sugestões fornecidas pelas ferramentas foram lidas, revisadas e verificadas pelos integrantes antes de sua incorporação à versão final.
