@@ -308,6 +308,12 @@ A comparação entre os países também apontou diferenças, mas a associação 
 
 De modo geral, o estudo permitiu identificar quais características aparecem associadas aos melhores resultados nos atendimentos. Mais do que apontar uma única causa para o sucesso dos reparos, os dados mostram que o tipo de produto, sua condição de reparabilidade e as dificuldades encontradas durante o atendimento precisam ser considerados em conjunto para entender por que alguns consertos são concluídos e outros não.
 
+::: {.callout-note}
+# Declaração de Uso de Inteligência Artificial
+
+Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. Especificamente, os assistentes Claude (Anthropic) e Google AI Studio foram utilizados como ferramenta de apoio na revisão da redação acadêmica e na depuração do código R para visualização de dados. Todas as análises estatísticas, interpretações dos resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a apoio na escrita, formatação e depuração de código, não na condução das análises. Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
+:::
+
 # Referências Bibliográficas {#sec-referencias}
 
 * AGRESTI, A. **An Introduction to Categorical Data Analysis**. 3. ed. Hoboken: Wiley, 2019.
@@ -320,8 +326,3 @@ De modo geral, o estudo permitiu identificar quais características aparecem ass
 * WICKHAM, H. et al. Welcome to the tidyverse. **Journal of Open Source Software**, v. 4, n. 43, p. 1686, 2019. DOI: 10.21105/joss.01686.
 * WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927.
 
-::: {.callout-note}
-# Declaração de Uso de Inteligência Artificial
-
-Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxílio no processo de elaboração. Especificamente, os assistentes Claude (Anthropic) e Google AI Studio foram utilizados como ferramenta de apoio na revisão da redação acadêmica e na depuração do código R para visualização de dados. Todas as análises estatísticas, interpretações dos resultados e conclusões são de responsabilidade exclusiva dos autores. O uso de IA foi restrito a apoio na escrita, formatação e depuração de código, não na condução das análises. Os autores declaram que revisaram criticamente todo o conteúdo gerado com auxílio de IA.
-:::
