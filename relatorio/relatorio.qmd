@@ -10,7 +10,9 @@ author:
 date: today
 date-format: "DD/MM/YYYY"
 lang: pt-BR
-title-block-banner: "#2a1a12"        # espresso, a mesma cor da barra do app
+bibliography: referencias.bib
+csl: abnt.csl
+title-block-banner: "#2a1a12"
 title-block-banner-color: "#ffffff"
 format:
   html:
@@ -18,7 +20,7 @@ format:
     toc-title: "Sumário"
     number-sections: true
     theme: cosmo
-    mainfont: "Helvetica Neue, Helvetica, Arial, sans-serif"   # mesma fonte do app e dos gráficos
+    mainfont: "Helvetica Neue, Helvetica, Arial, sans-serif"
     fig-width: 8
     fig-height: 4.5
     fig-align: center
@@ -38,7 +40,6 @@ execute:
 library(tidyverse)
 library(knitr)
 
-reparos        <- readRDS("../data/reparos.rds")
 resumo_limpeza <- readRDS("../data/resumo_limpeza.rds")
 resultados     <- readRDS("../data/resultados.rds")
 
@@ -47,36 +48,25 @@ fmt_dec <- function(x, casas = 1) format(round(x, casas), big.mark = ".", decima
 fmt_pct <- function(x, casas = 1) paste0(fmt_dec(x * 100, casas), "%")
 fmt_p   <- function(p) ifelse(p < 0.001, "< 0,001", paste("=", fmt_dec(p, 3)))
 
-# ---- Identidade visual (a mesma do app Shiny) ----------------------------------
-# Paleta tirada do tema, Repair CAFÉ:
-# - o resultado do conserto é ordinal, então usa as camadas de um café:
-#   latte (não consertado) -> cortado (parcial) -> espresso (consertado)
-# - gráficos de "taxa de conserto" em espresso
-# - categorias sem ordem (fontes) com cores de um cardápio de café
-cor_principal <- "#4a2c1d"   # espresso: dados de taxa de conserto
-cor_escura    <- "#2a1a12"   # espresso escuro: títulos e destaques
-cor_detalhe   <- "#d9953f"   # caramelo: intervalos de confiança e realces
-cor_clara     <- "#ecdcc8"   # espuma: faixas suaves
+cor_principal <- "#4a2c1d"
+cor_escura    <- "#2a1a12"
+cor_detalhe   <- "#d9953f"
 cor_texto     <- "#2a211c"
 cinza_texto   <- "#7a6a5e"
 cinza_grade   <- "#ece2d6"
-cinza_neutro  <- "#c9bcae"   # itens não significativos
+cinza_neutro  <- "#c9bcae"
 
-# atalhos usados no texto dos resultados
 or_mod <- function(t) filter(resultados$tabela_modelo, termo == t)
 fonte  <- function(f, a) resultados$fontes_por_ano %>% filter(fonte_info == f, ano == a) %>% pull(prop)
 med    <- function(r) resultados$reparab_resultado$mediana[resultados$reparab_resultado$resultado == r]
 cons   <- resultados$consulta_sucesso
 
-cores_resultado <- c("Não consertado" = "#d2a679",   # latte
-                     "Parcial"        = "#a0673d",   # cortado
-                     "Consertado"     = "#4a2c1d")   # espresso
-cores_fontes  <- c("Internet (sites e buscas)" = "#2a1a12",   # espresso escuro
-                   "YouTube"                   = "#5c3824",   # café torrado
-                   "Manual ou fabricante"      = "#8c5832",   # cortado intenso
-                   "iFixit"                    = "#b57c47",   # caramelo médio
-                   "IA generativa"             = "#d9953f",   # caramelo dourado
-                   "Outra"                     = "#c9bcae")   # espuma / neutro
+cores_fontes  <- c("Internet (sites e buscas)" = "#2a1a12",
+                   "YouTube"                   = "#5c3824",
+                   "Manual ou fabricante"      = "#8c5832",
+                   "iFixit"                    = "#b57c47",
+                   "IA generativa"             = "#d9953f",
+                   "Outra"                     = "#c9bcae")
 
 theme_set(
   theme_minimal(base_size = 11, base_family = "sans") +
@@ -94,7 +84,6 @@ theme_set(
 
 ```{=html}
 <style>
-  /* mesmas cores do app: espresso, caramelo e leite */
   h1, h2, h3 { color: #2a1a12; font-weight: 700; }
   h1 { border-bottom: 2px solid #d9953f; padding-bottom: .3rem; margin-top: 2.2rem; }
   a, a:hover, .quarto-xref { color: #a65f2c !important; }
@@ -118,7 +107,7 @@ theme_set(
 
 Ao longo do século XXI, tornou-se cada vez mais comum o descarte descontrolado dos mais diversos itens, mesmo quando muitos deles poderiam ser recuperados com pequenos reparos feitos pelos próprios donos. Em grande parte, as pessoas esqueceram que podem consertar seus objetos, especialmente as gerações mais jovens, que cresceram em um mundo onde muitos produtos não são pensados para durar. Esse comportamento representa um risco a um futuro sustentável, no qual materiais deveriam ser usados e reutilizados continuamente.
 
-Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 (CHARTER; KEILLER, 2014): um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor (REPAIR CAFÉ INTERNATIONAL, 2026), uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.
+Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 [@charter2014]: um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor [@repairmonitor], uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.
 
 Neste trabalho analisamos os atendimentos registrados entre `r format(resultados$visao_geral$data_ini, "%Y")` e `r format(resultados$visao_geral$data_fim, "%Y")`. Nossos objetivos foram:
 
@@ -127,13 +116,15 @@ Neste trabalho analisamos os atendimentos registrados entre `r format(resultados
 3. Verificar se a nota de reparabilidade e a idade do produto estão associadas ao conserto completo;
 4. Levantar os motivos de falha mais comuns e ver se consultar fontes de informação (manuais, vídeos, iFixit, IA generativa) está associado ao resultado.
 
+O relatório está organizado da seguinte forma: a @sec-metodos descreve os dados, as etapas de limpeza e os métodos estatísticos utilizados; a @sec-resultados apresenta os resultados, com o primeiro objetivo tratado na @sec-panorama, o segundo na @sec-categorias, o terceiro na @sec-modelo e o quarto na @sec-falhas; e a @sec-conclusao resume os principais achados e as limitações do estudo.
+
 # Materiais e Métodos {#sec-metodos}
 
 ## Fonte dos dados e limpeza {#sec-dados}
 
-Os dados vêm do *TidyTuesday* de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do *Repair Monitor*, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: `repairs.csv`, com os dados de cada atendimento, e `repairs_text.csv`, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha `r fmt_int(resumo_limpeza$n_original)` registros.
+Os dados vêm do *TidyTuesday* de 07/04/2026 [@tidytuesday], que disponibilizou uma extração do *Repair Monitor*, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: `repairs.csv`, com os dados de cada atendimento, e `repairs_text.csv`, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha `r fmt_int(resumo_limpeza$n_original)` registros.
 
-A limpeza foi feita no R (R CORE TEAM, 2026), versão `r getRversion()`, com os pacotes do `tidyverse` (WICKHAM et al., 2019), no script `R/01_importacao_limpeza.R`. Os passos foram:
+A limpeza foi feita no R [@rcore], versão `r getRversion()`, com os pacotes do `tidyverse` [@wickham2019], no script `R/01_importacao_limpeza.R`. Os passos foram:
 
 - tiramos `r fmt_int(resumo_limpeza$n_ids_repetidos)` linhas cujo `repair_id` aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;
 - deixamos o resultado em três níveis (*Não consertado*, *Parcial* e *Consertado*). Alguns registros vinham com "ja" (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;
@@ -145,19 +136,19 @@ Depois disso juntamos as duas tabelas pelo `repair_id`. A base final ficou com `
 
 ## Métodos estatísticos {#sec-estatistica}
 
-A variável resposta principal foi o conserto completo, ou seja, o atendimento com resultado *Consertado*. Para cada grupo calculamos a taxa de conserto e o intervalo de confiança de 95% pelo método de Wilson, com a função `prop.test` (WILSON, 1927).
+A variável resposta principal foi o conserto completo, ou seja, o atendimento com resultado *Consertado*. Para cada grupo calculamos a taxa de conserto e o intervalo de confiança de 95% pelo método de Wilson, com a função `prop.test` [@wilson1927].
 
-Para a evolução no tempo usamos só os anos de `r min(resultados$por_ano$ano)` a `r max(resultados$por_ano$ano)`, porque 2015 e 2016 têm poucos registros e 2026 só vai até abril. Nesses anos aplicamos o teste de tendência de Cochran-Armitage (`prop.trend.test`), que verifica se a proporção de consertos sobe ou desce de forma linear ao longo do tempo.
+Para a evolução no tempo usamos só os anos de `r min(resultados$por_ano$ano)` a `r max(resultados$por_ano$ano)`, porque 2015 e 2016 têm poucos registros e 2026 só vai até abril. Nesses anos aplicamos o teste de tendência de Cochran-Armitage (`prop.trend.test`) [@armitage1955], que verifica se a proporção de consertos sobe ou desce de forma linear ao longo do tempo.
 
-Para comparar categorias de produto, países e quem consultou ou não alguma fonte de informação, usamos o teste qui-quadrado de Pearson. Como a base é muito grande, quase qualquer diferença dá significativa, então calculamos também o V de Cramér, que mede o tamanho da associação de 0 (nenhuma) a 1 (total) (AGRESTI, 2019):
+Para comparar categorias de produto, países e quem consultou ou não alguma fonte de informação, usamos o teste qui-quadrado de Pearson. Como a base é muito grande, quase qualquer diferença dá significativa, então calculamos também o V de Cramér [@cramer1946], que mede o tamanho da associação de 0 (nenhuma) a 1 (total) [@agresti2019]:
 
 $$V = \sqrt{\frac{\chi^2}{N \cdot \min(r - 1,\, c - 1)}}$$
 
 em que $N$ é o total de registros e $r$ e $c$ são o número de linhas e de colunas da tabela.
 
-A nota de reparabilidade vai de 1 a 10 e é dada pelo voluntário que atendeu. Como é uma nota ordinal e com distribuição assimétrica, comparamos as notas entre os três resultados com o teste de Kruskal-Wallis, que não exige normalidade (KRUSKAL; WALLIS, 1952).
+A nota de reparabilidade vai de 1 a 10 e é dada pelo voluntário que atendeu. Como é uma nota ordinal e com distribuição assimétrica, comparamos as notas entre os três resultados com o teste de Kruskal-Wallis, que não exige normalidade [@kruskal1952].
 
-Por fim, ajustamos uma regressão logística com o conserto completo como resposta e a categoria do produto e a faixa de idade (*Até 5 anos*, *6 a 10 anos*, *11 a 20 anos* e *Mais de 20 anos*) como variáveis explicativas (HOSMER; LEMESHOW; STURDIVANT, 2013). Entram no modelo só os `r fmt_int(resultados$n_modelo)` registros com ano de fabricação válido. Os resultados aparecem como razões de chances (OR) com IC de 95%, tendo como referência os *Eletrodomésticos elétricos*, a categoria com mais registros, e os produtos com até 5 anos. Em todos os testes usamos nível de significância de 5%.
+Por fim, ajustamos uma regressão logística com o conserto completo como resposta e a categoria do produto e a faixa de idade (*Até 5 anos*, *6 a 10 anos*, *11 a 20 anos* e *Mais de 20 anos*) como variáveis explicativas [@hosmer2013]. Entram no modelo só os `r fmt_int(resultados$n_modelo)` registros com ano de fabricação válido, segundo o critério descrito na @sec-dados. Os resultados aparecem como razões de chances (OR) com IC de 95%, tendo como referência os *Eletrodomésticos elétricos*, a categoria com mais registros, e os produtos com até 5 anos. Em todos os testes usamos nível de significância de 5%.
 
 # Resultados e Discussão {#sec-resultados}
 
@@ -185,7 +176,6 @@ Entre `r min(resultados$por_ano$ano)` e `r max(resultados$por_ano$ano)` (@fig-ev
 #| fig-cap: "Volume anual de atendimentos (esquerda) e taxa de sucesso completo (direita) entre 2017 e 2025."
 #| fig-height: 4
 
-# dois painéis em vez de um gráfico com dois eixos y, que distorce a leitura
 resultados$por_ano %>%
   select(ano, `Número de atendimentos` = n_reparos, `Taxa de sucesso completo` = taxa) %>%
   pivot_longer(-ano, names_to = "indicador", values_to = "valor") %>%
@@ -220,7 +210,7 @@ resultados$por_categoria %>%
   theme(legend.position = "bottom")
 ```
 
-Entre os `r nrow(resultados$por_pais)` países com pelo menos 1.000 registros (@tbl-paises), a taxa vai de `r fmt_pct(tail(resultados$por_pais$taxa, 1))` (`r tail(resultados$por_pais$pais, 1)`) a `r fmt_pct(resultados$por_pais$taxa[1])` (`r resultados$por_pais$pais[1]`). A diferença é significativa ($\chi^2 = `r fmt_dec(resultados$teste_qui_pais$statistic, 1)`$, $p `r fmt_p(resultados$teste_qui_pais$p.value)`$), mas o V de Cramér é baixo ($V = `r fmt_dec(resultados$v_pais, 3)`$): o país explica pouco do resultado, bem menos que o tipo de produto. Parte dessa diferença pode vir do tipo de produto que cada país mais registra, e não do país em si.
+Entre os `r nrow(resultados$por_pais)` países com pelo menos 1.000 registros (@tbl-paises), a taxa vai de `r fmt_pct(tail(resultados$por_pais$taxa, 1))` (`r tail(resultados$por_pais$pais, 1)`) a `r fmt_pct(resultados$por_pais$taxa[1])` (`r resultados$por_pais$pais[1]`). A diferença é significativa ($\chi^2 = `r fmt_dec(resultados$teste_qui_pais$statistic, 1)`$, $p `r fmt_p(resultados$teste_qui_pais$p.value)`$), mas o V de Cramér é baixo ($V = `r fmt_dec(resultados$v_pais, 3)`$): o país explica pouco do resultado, bem menos que o tipo de produto. Parte dessa diferença pode vir do tipo de produto que cada país mais registra, e não do país em si. O peso do tipo de produto é retomado no modelo logístico da @sec-modelo.
 
 ```{r}
 #| label: tbl-paises
@@ -241,7 +231,7 @@ resultados$por_pais %>%
 
 Os produtos consertados receberam notas de reparabilidade bem maiores: mediana **`r med("Consertado")`**, contra **`r med("Parcial")`** nos parciais e **`r med("Não consertado")`** nos não consertados ($H = `r fmt_dec(resultados$teste_kw_reparab$statistic, 1)`$, $p `r fmt_p(resultados$teste_kw_reparab$p.value)`$, teste de Kruskal-Wallis). Mas a nota é dada pelo próprio voluntário, provavelmente depois de tentar o conserto, então ela reflete em parte como foi aquele atendimento. Por isso tratamos essa relação como associação, e não como causa.
 
-No modelo logístico ($n = `r fmt_int(resultados$n_modelo)`$, $\text{AIC} = `r fmt_dec(resultados$aic_modelo, 1)`$; @fig-modelo), a categoria continua sendo o fator mais forte. Mantida a faixa de idade, **Têxteis** têm chance de conserto completo `r fmt_dec(or_mod("Têxteis")$razao_chances, 1)` vezes maior que os eletrodomésticos elétricos, enquanto **Imagem e som** têm chance menor (OR = `r fmt_dec(or_mod("Imagem e som")$razao_chances, 2)`). Na idade, o resultado foi o contrário do que esperávamos: produtos com **mais de 20 anos** têm chance `r fmt_dec(or_mod("Mais de 20 anos")$razao_chances, 2)` vezes maior de conserto completo que os de até 5 anos (IC 95%: `r fmt_dec(or_mod("Mais de 20 anos")$ic_inf, 2)` a `r fmt_dec(or_mod("Mais de 20 anos")$ic_sup, 2)`). Uma explicação possível é que aparelhos antigos costumam ser mais fáceis de abrir e usam peças mais padronizadas. Outra é que quem leva um produto tão antigo a um Repair Café tem apego a ele e escolhe itens que valem o esforço. Os dados não permitem confirmar nenhuma das duas.
+No modelo logístico ($n = `r fmt_int(resultados$n_modelo)`$, $\text{AIC} = `r fmt_dec(resultados$aic_modelo, 1)`$; @fig-modelo), a categoria continua sendo o fator mais forte, como já indicava a comparação da @sec-categorias. Mantida a faixa de idade, **Têxteis** têm chance de conserto completo `r fmt_dec(or_mod("Têxteis")$razao_chances, 1)` vezes maior que os eletrodomésticos elétricos, enquanto **Imagem e som** têm chance menor (OR = `r fmt_dec(or_mod("Imagem e som")$razao_chances, 2)`). Na idade, o resultado foi o contrário do que esperávamos: produtos com **mais de 20 anos** têm chance `r fmt_dec(or_mod("Mais de 20 anos")$razao_chances, 2)` vezes maior de conserto completo que os de até 5 anos (IC 95%: `r fmt_dec(or_mod("Mais de 20 anos")$ic_inf, 2)` a `r fmt_dec(or_mod("Mais de 20 anos")$ic_sup, 2)`). Uma explicação possível é que aparelhos antigos costumam ser mais fáceis de abrir e usam peças mais padronizadas. Outra é que quem leva um produto tão antigo a um Repair Café tem apego a ele e escolhe itens que valem o esforço. Os dados não permitem confirmar nenhuma das duas.
 
 ```{r}
 #| label: fig-modelo
@@ -300,9 +290,9 @@ ggplot(resultados$fontes_por_ano, aes(x = ano, y = prop, color = fonte_info)) +
 
 # Conclusão {#sec-conclusao}
 
-A análise dos atendimentos registrados nos Repair Cafés mostrou que o resultado dos consertos varia de acordo com o tipo de produto e com suas características. A categoria do item apresentou diferenças nas taxas de sucesso, enquanto a nota de reparabilidade também se mostrou relacionada ao resultado final. Os produtos com avaliações mais altas de reparabilidade tiveram melhores resultados, o que faz sentido considerando que a facilidade de desmontagem e o acesso aos componentes podem interferir diretamente no trabalho dos voluntários.
+A análise dos atendimentos registrados nos Repair Cafés mostrou que o resultado dos consertos varia de acordo com o tipo de produto e com suas características. A categoria do item apresentou diferenças nas taxas de sucesso (@sec-categorias), enquanto a nota de reparabilidade também se mostrou relacionada ao resultado final (@sec-modelo). Os produtos com avaliações mais altas de reparabilidade tiveram melhores resultados, o que faz sentido considerando que a facilidade de desmontagem e o acesso aos componentes podem interferir diretamente no trabalho dos voluntários.
 
-A comparação entre os países também apontou diferenças, mas a associação encontrada foi pequena. Já a análise dos motivos de falha mostrou que nem todos os reparos deixam de ser concluídos pelas mesmas razões, o que evidencia a variedade de dificuldades enfrentadas durante os atendimentos. Em relação às fontes de informação, encontramos uma associação com o resultado dos consertos, mas não é possível concluir que consultar determinada fonte seja, por si só, responsável por aumentar as chances de sucesso.
+A comparação entre os países também apontou diferenças, mas a associação encontrada foi pequena (@sec-categorias). Já a análise dos motivos de falha (@sec-falhas) mostrou que nem todos os reparos deixam de ser concluídos pelas mesmas razões, o que evidencia a variedade de dificuldades enfrentadas durante os atendimentos. Em relação às fontes de informação, encontramos uma associação com o resultado dos consertos, mas não é possível concluir que consultar determinada fonte seja, por si só, responsável por aumentar as chances de sucesso.
 
 É importante considerar que os dados utilizados representam apenas os atendimentos registrados na plataforma Repair Monitor. Portanto, os resultados não necessariamente representam todos os Repair Cafés existentes, principalmente aqueles que não registram suas atividades. Além disso, algumas informações dependem do preenchimento dos voluntários, o que pode gerar registros incompletos.
 
@@ -316,13 +306,5 @@ Este trabalho utilizou ferramentas de inteligência artificial (IA) como auxíli
 
 # Referências Bibliográficas {#sec-referencias}
 
-* AGRESTI, A. **An Introduction to Categorical Data Analysis**. 3. ed. Hoboken: Wiley, 2019.
-* CHARTER, M.; KEILLER, S. **Grassroots Innovation and the Circular Economy: A Global Survey of Repair Cafés and Hackerspaces**. Farnham: The Centre for Sustainable Design, University for the Creative Arts, 2014.
-* DATA SCIENCE LEARNING COMMUNITY. **Repair Cafes Worldwide**. TidyTuesday, 7 abr. 2026. Disponível em: <https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md>. Acesso em: 22 nov. 2026.
-* HOSMER, D. W.; LEMESHOW, S.; STURDIVANT, R. X. **Applied Logistic Regression**. 3. ed. Hoboken: Wiley, 2013.
-* KRUSKAL, W. H.; WALLIS, W. A. Use of ranks in one-criterion variance analysis. **Journal of the American Statistical Association**, v. 47, n. 260, p. 583-621, 1952.
-* R CORE TEAM. **R: A Language and Environment for Statistical Computing**. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: <https://www.R-project.org/>.
-* REPAIR CAFÉ INTERNATIONAL. **Repair Monitor**. 2026. Disponível em: <https://dashboard.repairmonitor.org>. Acesso em: 22 nov. 2026.
-* WICKHAM, H. et al. Welcome to the tidyverse. **Journal of Open Source Software**, v. 4, n. 43, p. 1686, 2019. DOI: 10.21105/joss.01686.
-* WILSON, E. B. Probable inference, the law of succession, and statistical inference. **Journal of the American Statistical Association**, v. 22, n. 158, p. 209-212, 1927.
-
+::: {#refs}
+:::

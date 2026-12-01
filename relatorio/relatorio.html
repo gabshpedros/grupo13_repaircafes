@@ -29,7 +29,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2394,7 +2414,6 @@ window.Quarto = {
 
 
 <style>
-
 h1, h2, h3 { color: #2a1a12; font-weight: 700; }
 h1 { border-bottom: 2px solid #d9953f; padding-bottom: .3rem; margin-top: 2.2rem; }
 a, a:hover, .quarto-xref { color: #a65f2c !important; }
@@ -2415,7 +2434,7 @@ div.sourceCode { background: #faf5ee; }
 <section id="sec-introducao" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
 <p>Ao longo do século XXI, tornou-se cada vez mais comum o descarte descontrolado dos mais diversos itens, mesmo quando muitos deles poderiam ser recuperados com pequenos reparos feitos pelos próprios donos. Em grande parte, as pessoas esqueceram que podem consertar seus objetos, especialmente as gerações mais jovens, que cresceram em um mundo onde muitos produtos não são pensados para durar. Esse comportamento representa um risco a um futuro sustentável, no qual materiais deveriam ser usados e reutilizados continuamente.</p>
-<p>Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 (CHARTER; KEILLER, 2014): um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor (REPAIR CAFÉ INTERNATIONAL, 2026), uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.</p>
+<p>Foi justamente pensando nisso que a holandesa Martina Postma criou o primeiro Repair Café em Amsterdã, no ano de 2009 <span class="citation" data-cites="charter2014">(<a href="#ref-charter2014" role="doc-biblioref">Charter; Keiller, 2014</a>)</span>: um espaço gratuito onde visitantes levam objetos defeituosos e, com a ajuda de voluntários experientes em diversas áreas, aprendem a consertá-los ali mesmo. Com o tempo, a iniciativa se internacionalizou, espalhando-se pela Europa e por outros continentes. Para acompanhar esse crescimento, foi criada a plataforma Repair Monitor <span class="citation" data-cites="repairmonitor">(<a href="#ref-repairmonitor" role="doc-biblioref">Repair Café International, 2026</a>)</span>, uma base de dados que reúne registros de Repair Cafés ao redor do mundo e os compila em estatísticas analisáveis.</p>
 <p>Neste trabalho analisamos os atendimentos registrados entre 2015 e 2026. Nossos objetivos foram:</p>
 <ol type="1">
 <li>Descrever os atendimentos e ver como a taxa de sucesso mudou ao longo dos anos;</li>
@@ -2423,13 +2442,14 @@ div.sourceCode { background: #faf5ee; }
 <li>Verificar se a nota de reparabilidade e a idade do produto estão associadas ao conserto completo;</li>
 <li>Levantar os motivos de falha mais comuns e ver se consultar fontes de informação (manuais, vídeos, iFixit, IA generativa) está associado ao resultado.</li>
 </ol>
+<p>O relatório está organizado da seguinte forma: a <a href="#sec-metodos" class="quarto-xref">Seção 2</a> descreve os dados, as etapas de limpeza e os métodos estatísticos utilizados; a <a href="#sec-resultados" class="quarto-xref">Seção 3</a> apresenta os resultados, com o primeiro objetivo tratado na <a href="#sec-panorama" class="quarto-xref">Seção 3.1</a>, o segundo na <a href="#sec-categorias" class="quarto-xref">Seção 3.2</a>, o terceiro na <a href="#sec-modelo" class="quarto-xref">Seção 3.3</a> e o quarto na <a href="#sec-falhas" class="quarto-xref">Seção 3.4</a>; e a <a href="#sec-conclusao" class="quarto-xref">Seção 4</a> resume os principais achados e as limitações do estudo.</p>
 </section>
 <section id="sec-metodos" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Materiais e Métodos</h1>
 <section id="sec-dados" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-dados"><span class="header-section-number">2.1</span> Fonte dos dados e limpeza</h2>
-<p>Os dados vêm do <em>TidyTuesday</em> de 07/04/2026 (DATA SCIENCE LEARNING COMMUNITY, 2026), que disponibilizou uma extração do <em>Repair Monitor</em>, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: <code>repairs.csv</code>, com os dados de cada atendimento, e <code>repairs_text.csv</code>, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha 178.749 registros.</p>
-<p>A limpeza foi feita no R (R CORE TEAM, 2026), versão 4.5.0, com os pacotes do <code>tidyverse</code> (WICKHAM et al., 2019), no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
+<p>Os dados vêm do <em>TidyTuesday</em> de 07/04/2026 <span class="citation" data-cites="tidytuesday">(<a href="#ref-tidytuesday" role="doc-biblioref">Data Science Learning Community, 2026</a>)</span>, que disponibilizou uma extração do <em>Repair Monitor</em>, plataforma da Repair Café International onde os cafés registram seus atendimentos. São duas tabelas: <code>repairs.csv</code>, com os dados de cada atendimento, e <code>repairs_text.csv</code>, com os campos de texto, como o motivo da falha e a fonte de informação consultada. A tabela principal tinha 178.749 registros.</p>
+<p>A limpeza foi feita no R <span class="citation" data-cites="rcore">(<a href="#ref-rcore" role="doc-biblioref">R Core Team, 2025</a>)</span>, versão 4.5.0, com os pacotes do <code>tidyverse</code> <span class="citation" data-cites="wickham2019">(<a href="#ref-wickham2019" role="doc-biblioref">Wickham et al., 2019</a>)</span>, no script <code>R/01_importacao_limpeza.R</code>. Os passos foram:</p>
 <ul>
 <li>tiramos 66 linhas cujo <code>repair_id</code> aparecia duas vezes com produto e data diferentes. Como as duas tabelas são ligadas por esse código, não dava para saber qual texto era de qual conserto;</li>
 <li>deixamos o resultado em três níveis (<em>Não consertado</em>, <em>Parcial</em> e <em>Consertado</em>). Alguns registros vinham com “ja” (sim, em holandês) e foram tratados como consertados. Descartamos registros sem resultado e com data depois de 07/04/2026, dia da publicação do banco;</li>
@@ -2441,13 +2461,13 @@ div.sourceCode { background: #faf5ee; }
 </section>
 <section id="sec-estatistica" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="sec-estatistica"><span class="header-section-number">2.2</span> Métodos estatísticos</h2>
-<p>A variável resposta principal foi o conserto completo, ou seja, o atendimento com resultado <em>Consertado</em>. Para cada grupo calculamos a taxa de conserto e o intervalo de confiança de 95% pelo método de Wilson, com a função <code>prop.test</code> (WILSON, 1927).</p>
-<p>Para a evolução no tempo usamos só os anos de 2017 a 2025, porque 2015 e 2016 têm poucos registros e 2026 só vai até abril. Nesses anos aplicamos o teste de tendência de Cochran-Armitage (<code>prop.trend.test</code>), que verifica se a proporção de consertos sobe ou desce de forma linear ao longo do tempo.</p>
-<p>Para comparar categorias de produto, países e quem consultou ou não alguma fonte de informação, usamos o teste qui-quadrado de Pearson. Como a base é muito grande, quase qualquer diferença dá significativa, então calculamos também o V de Cramér, que mede o tamanho da associação de 0 (nenhuma) a 1 (total) (AGRESTI, 2019):</p>
+<p>A variável resposta principal foi o conserto completo, ou seja, o atendimento com resultado <em>Consertado</em>. Para cada grupo calculamos a taxa de conserto e o intervalo de confiança de 95% pelo método de Wilson, com a função <code>prop.test</code> <span class="citation" data-cites="wilson1927">(<a href="#ref-wilson1927" role="doc-biblioref">Wilson, 1927</a>)</span>.</p>
+<p>Para a evolução no tempo usamos só os anos de 2017 a 2025, porque 2015 e 2016 têm poucos registros e 2026 só vai até abril. Nesses anos aplicamos o teste de tendência de Cochran-Armitage (<code>prop.trend.test</code>) <span class="citation" data-cites="armitage1955">(<a href="#ref-armitage1955" role="doc-biblioref">Armitage, 1955</a>)</span>, que verifica se a proporção de consertos sobe ou desce de forma linear ao longo do tempo.</p>
+<p>Para comparar categorias de produto, países e quem consultou ou não alguma fonte de informação, usamos o teste qui-quadrado de Pearson. Como a base é muito grande, quase qualquer diferença dá significativa, então calculamos também o V de Cramér <span class="citation" data-cites="cramer1946">(<a href="#ref-cramer1946" role="doc-biblioref">Cramér, 1946</a>)</span>, que mede o tamanho da associação de 0 (nenhuma) a 1 (total) <span class="citation" data-cites="agresti2019">(<a href="#ref-agresti2019" role="doc-biblioref">Agresti, 2019</a>)</span>:</p>
 <p><span class="math display">\[V = \sqrt{\frac{\chi^2}{N \cdot \min(r - 1,\, c - 1)}}\]</span></p>
 <p>em que <span class="math inline">\(N\)</span> é o total de registros e <span class="math inline">\(r\)</span> e <span class="math inline">\(c\)</span> são o número de linhas e de colunas da tabela.</p>
-<p>A nota de reparabilidade vai de 1 a 10 e é dada pelo voluntário que atendeu. Como é uma nota ordinal e com distribuição assimétrica, comparamos as notas entre os três resultados com o teste de Kruskal-Wallis, que não exige normalidade (KRUSKAL; WALLIS, 1952).</p>
-<p>Por fim, ajustamos uma regressão logística com o conserto completo como resposta e a categoria do produto e a faixa de idade (<em>Até 5 anos</em>, <em>6 a 10 anos</em>, <em>11 a 20 anos</em> e <em>Mais de 20 anos</em>) como variáveis explicativas (HOSMER; LEMESHOW; STURDIVANT, 2013). Entram no modelo só os 63.968 registros com ano de fabricação válido. Os resultados aparecem como razões de chances (OR) com IC de 95%, tendo como referência os <em>Eletrodomésticos elétricos</em>, a categoria com mais registros, e os produtos com até 5 anos. Em todos os testes usamos nível de significância de 5%.</p>
+<p>A nota de reparabilidade vai de 1 a 10 e é dada pelo voluntário que atendeu. Como é uma nota ordinal e com distribuição assimétrica, comparamos as notas entre os três resultados com o teste de Kruskal-Wallis, que não exige normalidade <span class="citation" data-cites="kruskal1952">(<a href="#ref-kruskal1952" role="doc-biblioref">Kruskal; Wallis, 1952</a>)</span>.</p>
+<p>Por fim, ajustamos uma regressão logística com o conserto completo como resposta e a categoria do produto e a faixa de idade (<em>Até 5 anos</em>, <em>6 a 10 anos</em>, <em>11 a 20 anos</em> e <em>Mais de 20 anos</em>) como variáveis explicativas <span class="citation" data-cites="hosmer2013">(<a href="#ref-hosmer2013" role="doc-biblioref">Hosmer; Lemeshow; Sturdivant, 2013</a>)</span>. Entram no modelo só os 63.968 registros com ano de fabricação válido, segundo o critério descrito na <a href="#sec-dados" class="quarto-xref">Seção 2.1</a>. Os resultados aparecem como razões de chances (OR) com IC de 95%, tendo como referência os <em>Eletrodomésticos elétricos</em>, a categoria com mais registros, e os produtos com até 5 anos. Em todos os testes usamos nível de significância de 5%.</p>
 </section>
 </section>
 <section id="sec-resultados" class="level1" data-number="3">
@@ -2527,7 +2547,7 @@ Figura 2: Taxa de conserto completo (com IC 95%) por categoria de produto.
 </div>
 </div>
 </div>
-<p>Entre os 11 países com pelo menos 1.000 registros (<a href="#tbl-paises" class="quarto-xref">Tabela 2</a>), a taxa vai de 55,6% (França) a 77,6% (Israel). A diferença é significativa (<span class="math inline">\(\chi^2 = 1.085,1\)</span>, <span class="math inline">\(p &lt; 0,001\)</span>), mas o V de Cramér é baixo (<span class="math inline">\(V = 0,078\)</span>): o país explica pouco do resultado, bem menos que o tipo de produto. Parte dessa diferença pode vir do tipo de produto que cada país mais registra, e não do país em si.</p>
+<p>Entre os 11 países com pelo menos 1.000 registros (<a href="#tbl-paises" class="quarto-xref">Tabela 2</a>), a taxa vai de 55,6% (França) a 77,6% (Israel). A diferença é significativa (<span class="math inline">\(\chi^2 = 1.085,1\)</span>, <span class="math inline">\(p &lt; 0,001\)</span>), mas o V de Cramér é baixo (<span class="math inline">\(V = 0,078\)</span>): o país explica pouco do resultado, bem menos que o tipo de produto. Parte dessa diferença pode vir do tipo de produto que cada país mais registra, e não do país em si. O peso do tipo de produto é retomado no modelo logístico da <a href="#sec-modelo" class="quarto-xref">Seção 3.3</a>.</p>
 <div class="cell">
 <div id="tbl-paises" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2642,7 +2662,7 @@ Tabela 2: Taxa de sucesso completo nos países com 1.000 ou mais registros.
 <section id="sec-modelo" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-modelo"><span class="header-section-number">3.3</span> Índice de Reparabilidade, Idade do Produto e Modelo Logístico</h2>
 <p>Os produtos consertados receberam notas de reparabilidade bem maiores: mediana <strong>8</strong>, contra <strong>6</strong> nos parciais e <strong>4</strong> nos não consertados (<span class="math inline">\(H = 21.870,8\)</span>, <span class="math inline">\(p &lt; 0,001\)</span>, teste de Kruskal-Wallis). Mas a nota é dada pelo próprio voluntário, provavelmente depois de tentar o conserto, então ela reflete em parte como foi aquele atendimento. Por isso tratamos essa relação como associação, e não como causa.</p>
-<p>No modelo logístico (<span class="math inline">\(n = 63.968\)</span>, <span class="math inline">\(\text{AIC} = 81.271,1\)</span>; <a href="#fig-modelo" class="quarto-xref">Figura 3</a>), a categoria continua sendo o fator mais forte. Mantida a faixa de idade, <strong>Têxteis</strong> têm chance de conserto completo 8,7 vezes maior que os eletrodomésticos elétricos, enquanto <strong>Imagem e som</strong> têm chance menor (OR = 0,65). Na idade, o resultado foi o contrário do que esperávamos: produtos com <strong>mais de 20 anos</strong> têm chance 1,32 vezes maior de conserto completo que os de até 5 anos (IC 95%: 1,26 a 1,39). Uma explicação possível é que aparelhos antigos costumam ser mais fáceis de abrir e usam peças mais padronizadas. Outra é que quem leva um produto tão antigo a um Repair Café tem apego a ele e escolhe itens que valem o esforço. Os dados não permitem confirmar nenhuma das duas.</p>
+<p>No modelo logístico (<span class="math inline">\(n = 63.968\)</span>, <span class="math inline">\(\text{AIC} = 81.271,1\)</span>; <a href="#fig-modelo" class="quarto-xref">Figura 3</a>), a categoria continua sendo o fator mais forte, como já indicava a comparação da <a href="#sec-categorias" class="quarto-xref">Seção 3.2</a>. Mantida a faixa de idade, <strong>Têxteis</strong> têm chance de conserto completo 8,7 vezes maior que os eletrodomésticos elétricos, enquanto <strong>Imagem e som</strong> têm chance menor (OR = 0,65). Na idade, o resultado foi o contrário do que esperávamos: produtos com <strong>mais de 20 anos</strong> têm chance 1,32 vezes maior de conserto completo que os de até 5 anos (IC 95%: 1,26 a 1,39). Uma explicação possível é que aparelhos antigos costumam ser mais fáceis de abrir e usam peças mais padronizadas. Outra é que quem leva um produto tão antigo a um Repair Café tem apego a ele e escolhe itens que valem o esforço. Os dados não permitem confirmar nenhuma das duas.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-modelo" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2744,8 +2764,8 @@ Figura 4: Participação de cada fonte de informação técnica nas consultas r
 </section>
 <section id="sec-conclusao" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Conclusão</h1>
-<p>A análise dos atendimentos registrados nos Repair Cafés mostrou que o resultado dos consertos varia de acordo com o tipo de produto e com suas características. A categoria do item apresentou diferenças nas taxas de sucesso, enquanto a nota de reparabilidade também se mostrou relacionada ao resultado final. Os produtos com avaliações mais altas de reparabilidade tiveram melhores resultados, o que faz sentido considerando que a facilidade de desmontagem e o acesso aos componentes podem interferir diretamente no trabalho dos voluntários.</p>
-<p>A comparação entre os países também apontou diferenças, mas a associação encontrada foi pequena. Já a análise dos motivos de falha mostrou que nem todos os reparos deixam de ser concluídos pelas mesmas razões, o que evidencia a variedade de dificuldades enfrentadas durante os atendimentos. Em relação às fontes de informação, encontramos uma associação com o resultado dos consertos, mas não é possível concluir que consultar determinada fonte seja, por si só, responsável por aumentar as chances de sucesso.</p>
+<p>A análise dos atendimentos registrados nos Repair Cafés mostrou que o resultado dos consertos varia de acordo com o tipo de produto e com suas características. A categoria do item apresentou diferenças nas taxas de sucesso (<a href="#sec-categorias" class="quarto-xref">Seção 3.2</a>), enquanto a nota de reparabilidade também se mostrou relacionada ao resultado final (<a href="#sec-modelo" class="quarto-xref">Seção 3.3</a>). Os produtos com avaliações mais altas de reparabilidade tiveram melhores resultados, o que faz sentido considerando que a facilidade de desmontagem e o acesso aos componentes podem interferir diretamente no trabalho dos voluntários.</p>
+<p>A comparação entre os países também apontou diferenças, mas a associação encontrada foi pequena (<a href="#sec-categorias" class="quarto-xref">Seção 3.2</a>). Já a análise dos motivos de falha (<a href="#sec-falhas" class="quarto-xref">Seção 3.4</a>) mostrou que nem todos os reparos deixam de ser concluídos pelas mesmas razões, o que evidencia a variedade de dificuldades enfrentadas durante os atendimentos. Em relação às fontes de informação, encontramos uma associação com o resultado dos consertos, mas não é possível concluir que consultar determinada fonte seja, por si só, responsável por aumentar as chances de sucesso.</p>
 <p>É importante considerar que os dados utilizados representam apenas os atendimentos registrados na plataforma Repair Monitor. Portanto, os resultados não necessariamente representam todos os Repair Cafés existentes, principalmente aqueles que não registram suas atividades. Além disso, algumas informações dependem do preenchimento dos voluntários, o que pode gerar registros incompletos.</p>
 <p>De modo geral, o estudo permitiu identificar quais características aparecem associadas aos melhores resultados nos atendimentos. Mais do que apontar uma única causa para o sucesso dos reparos, os dados mostram que o tipo de produto, sua condição de reparabilidade e as dificuldades encontradas durante o atendimento precisam ser considerados em conjunto para entender por que alguns consertos são concluídos e outros não.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -2764,17 +2784,41 @@ Figura 4: Participação de cada fonte de informação técnica nas consultas r
 </section>
 <section id="sec-referencias" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Referências Bibliográficas</h1>
-<ul>
-<li>AGRESTI, A. <strong>An Introduction to Categorical Data Analysis</strong>. 3. ed. Hoboken: Wiley, 2019.</li>
-<li>CHARTER, M.; KEILLER, S. <strong>Grassroots Innovation and the Circular Economy: A Global Survey of Repair Cafés and Hackerspaces</strong>. Farnham: The Centre for Sustainable Design, University for the Creative Arts, 2014.</li>
-<li>DATA SCIENCE LEARNING COMMUNITY. <strong>Repair Cafes Worldwide</strong>. TidyTuesday, 7 abr. 2026. Disponível em: <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md" class="uri">https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md</a>. Acesso em: 22 nov. 2026.</li>
-<li>HOSMER, D. W.; LEMESHOW, S.; STURDIVANT, R. X. <strong>Applied Logistic Regression</strong>. 3. ed. Hoboken: Wiley, 2013.</li>
-<li>KRUSKAL, W. H.; WALLIS, W. A. Use of ranks in one-criterion variance analysis. <strong>Journal of the American Statistical Association</strong>, v. 47, n. 260, p. 583-621, 1952.</li>
-<li>R CORE TEAM. <strong>R: A Language and Environment for Statistical Computing</strong>. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>.</li>
-<li>REPAIR CAFÉ INTERNATIONAL. <strong>Repair Monitor</strong>. 2026. Disponível em: <a href="https://dashboard.repairmonitor.org" class="uri">https://dashboard.repairmonitor.org</a>. Acesso em: 22 nov. 2026.</li>
-<li>WICKHAM, H. et al. Welcome to the tidyverse. <strong>Journal of Open Source Software</strong>, v. 4, n. 43, p. 1686, 2019. DOI: 10.21105/joss.01686.</li>
-<li>WILSON, E. B. Probable inference, the law of succession, and statistical inference. <strong>Journal of the American Statistical Association</strong>, v. 22, n. 158, p. 209-212, 1927.</li>
-</ul>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-agresti2019" class="csl-entry" role="listitem">
+AGRESTI, Alan. <strong>An Introduction to Categorical Data Analysis</strong>. 3. ed. Hoboken: Wiley, 2019
+</div>
+<div id="ref-armitage1955" class="csl-entry" role="listitem">
+ARMITAGE, Peter. Tests for linear trends in proportions and frequencies. <strong>Biometrics</strong>. v. 11, n. 3, p. 375–386, 1955
+</div>
+<div id="ref-charter2014" class="csl-entry" role="listitem">
+CHARTER, Martin; KEILLER, Scott. <strong>Grassroots Innovation and the Circular Economy: A Global Survey of Repair Cafés and Hackerspaces</strong>. Farnham: The Centre for Sustainable Design, University for the Creative Arts, 2014
+</div>
+<div id="ref-cramer1946" class="csl-entry" role="listitem">
+CRAMÉR, Harald. <strong>Mathematical Methods of Statistics</strong>. Princeton: Princeton University Press, 1946
+</div>
+<div id="ref-tidytuesday" class="csl-entry" role="listitem">
+DATA SCIENCE LEARNING COMMUNITY. <strong>Repair Cafes Worldwide</strong>. TidyTuesday, 7 abr. 2026. Disponível em: &lt;<a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md">https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-04-07/readme.md</a>&gt;. Acesso em: 22 nov. 2026
+</div>
+<div id="ref-hosmer2013" class="csl-entry" role="listitem">
+HOSMER, David W.; LEMESHOW, Stanley; STURDIVANT, Rodney X. <strong>Applied Logistic Regression</strong>. 3. ed. Hoboken: Wiley, 2013
+</div>
+<div id="ref-kruskal1952" class="csl-entry" role="listitem">
+KRUSKAL, William H.; WALLIS, W. Allen. Use of ranks in one-criterion variance analysis. <strong>Journal of the American Statistical Association</strong>. v. 47, n. 260, p. 583–621, 1952
+</div>
+<div id="ref-rcore" class="csl-entry" role="listitem">
+R CORE TEAM. <strong>R: A Language and Environment for Statistical Computing</strong>. Vienna. R Foundation for Statistical Computing, 2025. Disponível em: &lt;<a href="https://www.R-project.org/">https://www.R-project.org/</a>&gt;
+</div>
+<div id="ref-repairmonitor" class="csl-entry" role="listitem">
+REPAIR CAFÉ INTERNATIONAL. <strong>Repair Monitor</strong>. 2026. Disponível em: &lt;<a href="https://dashboard.repairmonitor.org">https://dashboard.repairmonitor.org</a>&gt;. Acesso em: 22 nov. 2026
+</div>
+<div id="ref-wickham2019" class="csl-entry" role="listitem">
+WICKHAM, Hadley <em>et al.</em> <a href="https://doi.org/10.21105/joss.01686">Welcome to the <span>tidyverse</span></a>. <strong>Journal of Open Source Software</strong>. v. 4, n. 43, p. 1686, 2019
+</div>
+<div id="ref-wilson1927" class="csl-entry" role="listitem">
+WILSON, Edwin B. Probable inference, the law of succession, and statistical inference. <strong>Journal of the American Statistical Association</strong>. v. 22, n. 158, p. 209–212, 1927
+</div>
+</div>
 </section>
 
 </main>
