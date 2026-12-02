@@ -15,7 +15,7 @@
 **Apresentação:**
 
 - Link App Shiny: https://gabshpedros.shinyapps.io/grupo13_repaircafes/
-- Link do Video: https://drive.google.com/file/d/1GRlbikGFhgsNyXrdB0JEWnlZMrh2MN_m/view?usp=sharing
+- Link do Video: https://www.youtube.com/watch?v=2C2eVBu3jSE
 
 ## Estrutura do repositório
 
