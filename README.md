@@ -14,7 +14,8 @@
 
 **Apresentação:**
 
-- Link do YouTube: *(em construção)*
+- Link App Shiny: https://gabshpedros.shinyapps.io/grupo13_repaircafes/
+- Link do Video: https://drive.google.com/file/d/1GRlbikGFhgsNyXrdB0JEWnlZMrh2MN_m/view?usp=sharing
 
 ## Estrutura do repositório
 
@@ -35,8 +36,6 @@
 ├── app/
 │   ├── app.R                     # aplicativo Shiny completo (10 abas)
 │   └── dados/                    # cópia de reparos.rds e resultados.rds usada pelo app
-├── apresentacao/
-│   └── slides_conclusao.pdf      # slides da conclusão usados no vídeo
 ├── grupo13_repaircafes.Rproj     # projeto do RStudio
 ├── .gitignore
 └── README.md
